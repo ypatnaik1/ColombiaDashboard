@@ -1,14 +1,16 @@
-# Colombia Urban Mobility Pages site
+# Colombia Urban Mobility Dashboard
 
-This is a minimal static website built from the saved Python notebook outputs. The notebook and PyDeck create the maps and figures; `build_site.py` uses Python’s standard library to arrange those saved outputs into a scrollable page. No Docker, Panel server, or custom JavaScript is needed.
+An interactive Python dashboard for exploring population density, modeled driving accessibility, and sampled journeys across Bogotá, Cali, Cartagena, Duitama, and Medellín.
 
-## Publish on GitHub Pages
+The dashboard includes city and map-layer controls, 5/15/30/45-minute accessibility maps, sampled journey distances, summary metrics, and a city comparison chart. Travel times are modeled estimates, not live traffic.
 
-1. Unzip this package.
-2. Copy the `docs` folder into the root of your GitHub repository.
-3. Open repository **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**.
-5. Choose your main branch and the `/docs` folder, then save.
-6. Open the site URL shown in **Settings → Pages** after the build completes.
+The project website contains the analysis maps and additional project information:
 
-The map is a static PyDeck export set to Bogotá and five minutes; the gallery figures are saved notebook outputs. To rebuild the page from your notebook and project archive, run `python build_site.py path/to/colombiadashboard2.ipynb "path/to/Colombia Python.zip" --output docs`. To change the map state, update the Python notebook and rerun its map export cell first.
+https://ypatnaik1.github.io/ColombiaDashboard/
+
+## Run locally
+
+Install the packages listed in `requirements.txt`, then run:
+
+```bash
+panel serve app.py --show
