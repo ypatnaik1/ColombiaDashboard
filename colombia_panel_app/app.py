@@ -120,9 +120,10 @@ time_select = pn.widgets.RadioButtonGroup(
 map_container = pn.Column(sizing_mode="stretch_width")
 legend = pn.pane.Markdown(sizing_mode="stretch_width")
 explanation = pn.pane.Markdown(sizing_mode="stretch_width")
-population_card = pn.indicators.Number(name="Estimated urban population", value=0, format="{value:,.0f}")
-density_card = pn.indicators.Number(name="Residents per km²", value=0, format="{value:,.0f}")
-reachable_card = pn.indicators.Number(name="Average reachable residents", value=0, format="{value:,.0f}")
+population_card = pn.indicators.Number(name="Estimated urban population", value=0, format="{value:,.0f}", font_size="22pt", sizing_mode="stretch_width")
+density_card = pn.indicators.Number(name="Residents per km²", value=0, format="{value:,.0f}", font_size="22pt", sizing_mode="stretch_width")
+area_card = pn.indicators.Number(name="Urban footprint (km²)", value=0, format="{value:,.1f}", font_size="22pt", sizing_mode="stretch_width")
+city_heading = pn.pane.Markdown("")
 
 
 def update(event=None):
@@ -134,9 +135,8 @@ def update(event=None):
     map_container.objects = [pn.pane.DeckGL(make_deck(city, metric, threshold), height=610, sizing_mode="stretch_width")]
     population_card.value = summary["population"]
     density_card.value = summary["population_density"]
-    reachable_card.visible = metric == "Driving accessibility"
+    area_card.value = summary["area_km2"]
     if metric == "Driving accessibility":
-        reachable_card.value = summary[f"access_{threshold}min"]
         legend.object = (
             f"**Map legend · share of city population reachable within {threshold} minutes**\n\n"
             "<div style='height:12px;border-radius:6px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)'></div>"
@@ -152,6 +152,7 @@ def update(event=None):
             f"0 to {POPULATION_MAX:,.0f}+ residents, using one color scale across all cities."
         )
         explanation.object = "Population values show the estimated number of residents in each 500 m grid cell."
+    city_heading.object = f"## {city}"
 
 
 for widget in (city_select, metric_select, time_select):
@@ -197,12 +198,16 @@ app = pn.template.FastListTemplate(
             "Explore **population density, free-flow driving accessibility, and randomly sampled journeys** across five Colombian cities.  \n"
             "Data sources: DANE MGN 2025, WorldPop 2025, and OpenStreetMap."
         ),
-        pn.Row(city_select, metric_select, sizing_mode="stretch_width"),
-        pn.Row(pn.Column("**Driving time (min)**", time_select), sizing_mode="stretch_width"),
-        pn.Row(population_card, density_card, reachable_card, sizing_mode="stretch_width", styles={"background":"#F3F7F7","padding":"12px","border-radius":"8px"}),
-        map_container,
-        legend,
-        explanation,
+        pn.Column(
+            pn.Row(city_select, metric_select, sizing_mode="stretch_width"),
+            pn.Row(pn.Column("**Accessibility (min)**", time_select), sizing_mode="stretch_width"),
+            city_heading,
+            pn.Row(population_card, density_card, area_card, sizing_mode="stretch_width", styles={"background":"#F3F7F7","padding":"12px","border-radius":"8px"}),
+            map_container,
+            legend,
+            explanation,
+            sizing_mode="stretch_width",
+        ),
         pn.layout.Divider(),
         pn.pane.Markdown("## Analysis maps"),
         gallery,

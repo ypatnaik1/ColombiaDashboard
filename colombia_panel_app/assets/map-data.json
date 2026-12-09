@@ -1,1 +1,87 @@
-{"cities":{"Medellín":{"file":"assets/data/medellin.geojson"},"Duitama":{"file":"assets/data/duitama.geojson"},"Cali":{"file":"assets/data/cali.geojson"},"Bogotá":{"file":"assets/data/bogota.geojson"},"Cartagena":{"file":"assets/data/cartagena.geojson"}},"summary":{"Bogotá":{"grid_cells":1856.0,"network_origins":1627.0,"destination_coverage":99.90134513185035,"origin_coverage":99.3172839260676,"access_5min":259097.92836108455,"access_15min":2256698.1487853695,"access_30min":6408645.13476894,"access_45min":8442802.66531081,"population_density":20684.364441694986,"population":8655856.871485332},"Cali":{"grid_cells":689.0,"network_origins":640.0,"destination_coverage":99.97047272758796,"origin_coverage":99.94738086742572,"access_5min":207390.18170081245,"access_15min":1410214.6352843763,"access_30min":2124723.584585023,"access_45min":2127889.795225332,"population_density":14370.970678823727,"population":2130885.6685934537},"Cartagena":{"grid_cells":373.0,"network_origins":298.0,"destination_coverage":99.9057850519622,"origin_coverage":96.72171327788128,"access_5min":160329.07326255523,"access_15min":786471.0600347993,"access_30min":949277.0680915184,"access_45min":950101.7210234923,"population_density":11794.496364794826,"population":986339.4674463494},"Duitama":{"grid_cells":76.0,"network_origins":70.0,"destination_coverage":99.98550428544168,"origin_coverage":99.3413986290402,"access_5min":85004.44353644738,"access_15min":127789.2666501224,"access_30min":127789.2666501224,"access_45min":127789.2666501224,"population_density":10135.525166843057,"population":128930.74040291889},"Medellín":{"grid_cells":589.0,"network_origins":517.0,"destination_coverage":99.92997637976627,"origin_coverage":96.11195403671438,"access_5min":284857.94289365393,"access_15min":2127318.591898077,"access_30min":2654161.103992826,"access_45min":2654161.103992826,"population_density":23039.998469754893,"population":2794037.669757221}},"population_vmax":12396.273635864258}
+{
+  "cities": {
+    "Medellín": {
+      "file": "assets/data/medellin.geojson"
+    },
+    "Duitama": {
+      "file": "assets/data/duitama.geojson"
+    },
+    "Cali": {
+      "file": "assets/data/cali.geojson"
+    },
+    "Bogotá": {
+      "file": "assets/data/bogota.geojson"
+    },
+    "Cartagena": {
+      "file": "assets/data/cartagena.geojson"
+    }
+  },
+  "summary": {
+    "Bogotá": {
+      "grid_cells": 1856.0,
+      "network_origins": 1627.0,
+      "destination_coverage": 99.90134513185035,
+      "origin_coverage": 99.3172839260676,
+      "access_5min": 259097.92836108455,
+      "access_15min": 2256698.1487853695,
+      "access_30min": 6408645.13476894,
+      "access_45min": 8442802.66531081,
+      "population_density": 20684.364441694986,
+      "population": 8655856.871485332,
+      "area_km2": 418.47
+    },
+    "Cali": {
+      "grid_cells": 689.0,
+      "network_origins": 640.0,
+      "destination_coverage": 99.97047272758796,
+      "origin_coverage": 99.94738086742572,
+      "access_5min": 207390.18170081245,
+      "access_15min": 1410214.6352843763,
+      "access_30min": 2124723.584585023,
+      "access_45min": 2127889.795225332,
+      "population_density": 14370.970678823727,
+      "population": 2130885.6685934537,
+      "area_km2": 148.28
+    },
+    "Cartagena": {
+      "grid_cells": 373.0,
+      "network_origins": 298.0,
+      "destination_coverage": 99.9057850519622,
+      "origin_coverage": 96.72171327788128,
+      "access_5min": 160329.07326255523,
+      "access_15min": 786471.0600347993,
+      "access_30min": 949277.0680915184,
+      "access_45min": 950101.7210234923,
+      "population_density": 11794.496364794826,
+      "population": 986339.4674463494,
+      "area_km2": 83.63
+    },
+    "Duitama": {
+      "grid_cells": 76.0,
+      "network_origins": 70.0,
+      "destination_coverage": 99.98550428544168,
+      "origin_coverage": 99.3413986290402,
+      "access_5min": 85004.44353644738,
+      "access_15min": 127789.2666501224,
+      "access_30min": 127789.2666501224,
+      "access_45min": 127789.2666501224,
+      "population_density": 10135.525166843057,
+      "population": 128930.74040291889,
+      "area_km2": 12.72
+    },
+    "Medellín": {
+      "grid_cells": 589.0,
+      "network_origins": 517.0,
+      "destination_coverage": 99.92997637976627,
+      "origin_coverage": 96.11195403671438,
+      "access_5min": 284857.94289365393,
+      "access_15min": 2127318.591898077,
+      "access_30min": 2654161.103992826,
+      "access_45min": 2654161.103992826,
+      "population_density": 23039.998469754893,
+      "population": 2794037.669757221,
+      "area_km2": 121.27
+    }
+  },
+  "population_vmax": 12396.273635864258
+}
