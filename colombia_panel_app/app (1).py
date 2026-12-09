@@ -378,52 +378,13 @@ def create_dashboard():
 
 def create_final_dashboard():
     dashboard = create_dashboard()
-    image_specs = [
-        ("colombia-context.png", "Study area", "Five Colombian cities selected for comparison."),
-        ("urban-study-areas.png", "Urban boundaries", "Urban footprints define each city’s analysis area."),
-        ("population-raster.png", "Estimated population", "WorldPop 2025 estimates shown on a shared scale."),
-        ("population-density.png", "Population density", "Estimated residents per square kilometer."),
-        ("street-networks.png", "Street networks", "Mapped roads used to estimate driving times."),
-        ("three-kilometer-journeys.png", "Sampled journeys", "Road distance and modeled drive time for journeys about 3 km apart in a straight line."),
-    ]
-    figure_cards = []
-    for filename, title, caption in image_specs:
-        image_path = ASSETS / "images" / filename
-        if not image_path.exists():
-            raise FileNotFoundError(f"Missing {image_path}")
-        figure_cards.append(
-            pn.Column(
-                pn.pane.PNG(
-                    str(image_path), width=560, height=300,
-                    sizing_mode="scale_both", link_url=f"/images/{filename}", target="_blank",
-                ),
-                pn.pane.Markdown(f"**{title}**  \n{caption}"),
-                sizing_mode="stretch_width",
-                styles={"background": "white", "border": "1px solid #dce5e4", "border-radius": "10px", "padding": "12px"},
-            )
-        )
-    gallery = pn.GridBox(*figure_cards, ncols=2, sizing_mode="stretch_width")
     return pn.template.FastListTemplate(
         title="Colombian Cities | Population, Access & Travel",
         header_background="#123C40",
         accent_base_color="#126B70",
         main_max_width="1260px",
         theme_toggle=False,
-        main=[
-            pn.pane.Markdown(
-                "Explore **population density, free-flow driving accessibility, and randomly sampled journeys** across five Colombian cities.  \n"
-                "Data sources: DANE MGN 2025, WorldPop 2025, and OpenStreetMap."
-            ),
-            dashboard,
-            pn.layout.Divider(),
-            pn.pane.Markdown("## Analysis maps"),
-            gallery,
-            pn.pane.Markdown(
-                "Sources: DANE MGN 2025 · WorldPop 2025 · OpenStreetMap. "
-                "Accessibility is modeled and does not represent live traffic."
-            ),
-            pn.pane.Markdown("Yogi Patnaik · University of Pennsylvania"),
-        ],
+        main=[dashboard],
     )
 
 
